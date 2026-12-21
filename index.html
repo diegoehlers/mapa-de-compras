@@ -1,0 +1,152 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#176b45">
+  <meta name="description" content="Organize suas compras por mercado e corredor.">
+  <title>Mapa de Compras</title>
+  <link rel="manifest" href="manifest.json">
+  <link rel="icon" href="icon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <header class="app-header">
+    <div>
+      <h1>🛒 Mapa de Compras</h1>
+      <p>Suas compras organizadas, corredor por corredor.</p>
+    </div>
+  </header>
+
+  <main class="container">
+
+    <section id="shoppingScreen" class="screen active">
+      <div class="section-heading">
+        <h2>Minha lista</h2>
+        <p>Escolha o mercado e organize seus produtos.</p>
+      </div>
+
+      <div class="card">
+        <label for="marketSelect">Supermercado</label>
+        <select id="marketSelect">
+          <option value="">Selecione um mercado</option>
+        </select>
+
+        <div class="button-row">
+          <button id="newMarketButton" class="button secondary">+ Novo mercado</button>
+        </div>
+      </div>
+
+      <div class="card">
+        <h3>Adicionar produto</h3>
+
+        <form id="productForm">
+          <label for="productName">Nome do produto</label>
+          <input id="productName" type="text" placeholder="Ex.: Leite" required>
+
+          <label for="productAisle">Número do corredor</label>
+          <input id="productAisle" type="number" min="1" placeholder="Ex.: 3" required>
+
+          <div class="form-grid">
+            <div>
+              <label for="productQuantity">Quantidade</label>
+              <input id="productQuantity" type="number" min="1" value="1" required>
+            </div>
+            <div>
+              <label for="productPrice">Preço unitário (R$)</label>
+              <input id="productPrice" type="number" min="0" step="0.01" placeholder="0,00">
+            </div>
+          </div>
+
+          <button type="submit" class="button primary">Adicionar à lista</button>
+        </form>
+      </div>
+
+      <div class="list-summary">
+        <div>
+          <strong id="progressText">0 de 0 produtos</strong>
+          <div class="progress-track">
+            <div id="progressBar" class="progress-bar"></div>
+          </div>
+        </div>
+        <div class="total-box">
+          <span>Total estimado</span>
+          <strong id="shoppingTotal">R$ 0,00</strong>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="section-heading">
+          <h3>Minha rota de compras</h3>
+          <p>Os produtos aparecem em ordem crescente de corredor.</p>
+        </div>
+        <div id="shoppingList" class="shopping-list">
+          <p class="empty-message">Selecione um mercado para começar.</p>
+        </div>
+      </div>
+
+      <div class="button-row">
+        <button id="finishShoppingButton" class="button primary">Finalizar compra</button>
+      </div>
+    </section>
+
+    <section id="marketsScreen" class="screen">
+      <div class="section-heading">
+        <h2>Meus mercados</h2>
+        <p>Cadastre os mercados e seus mapas de produtos.</p>
+      </div>
+
+      <div class="card">
+        <button id="addMarketScreenButton" class="button primary">+ Cadastrar mercado</button>
+        <div id="marketsList"></div>
+      </div>
+
+      <div class="card">
+        <h3>Mapa de produtos do mercado</h3>
+        <label for="mapMarketSelect">Escolha um mercado</label>
+        <select id="mapMarketSelect">
+          <option value="">Selecione um mercado</option>
+        </select>
+        <div id="productMap"></div>
+      </div>
+    </section>
+
+    <section id="historyScreen" class="screen">
+      <div class="section-heading">
+        <h2>Histórico de compras</h2>
+        <p>Consulte suas compras anteriores e seus valores.</p>
+      </div>
+
+      <div id="historyList" class="card">
+        <p class="empty-message">Nenhuma compra finalizada.</p>
+      </div>
+
+      <div class="card">
+        <h3>Backup dos dados</h3>
+        <p>Salve uma cópia das suas informações.</p>
+        <button id="exportButton" class="button secondary">Exportar backup</button>
+      </div>
+    </section>
+
+  </main>
+
+  <nav class="bottom-nav">
+    <button class="nav-button active" data-screen="shoppingScreen">
+      <span>🛒</span>
+      <small>Lista</small>
+    </button>
+    <button class="nav-button" data-screen="marketsScreen">
+      <span>🏪</span>
+      <small>Mercados</small>
+    </button>
+    <button class="nav-button" data-screen="historyScreen">
+      <span>📋</span>
+      <small>Histórico</small>
+    </button>
+  </nav>
+
+  <script src="app.js"></script>
+</body>
+</html>
